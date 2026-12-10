@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or its Lean formalizations, please cite the repository. Cite the individual preprints for research claims."
+title: "Machine Learning Theory Open Problems and Lean 4 Formalizations"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Molei
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Lixiaoyiao/ml-theory-open-problems-lean4"
+keywords:
+  - Lean 4
+  - formalization
+  - learning theory
+  - direct sums
+  - agnostic learning

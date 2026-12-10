@@ -1,0 +1,27 @@
+{
+  "output": "LeanPapers/DirectSums/Certificates/SixFaceCoverTwo.lrat",
+  "bytes": 153615213,
+  "sha256": "c9bd6cbb0ddc6df924a8666c9221775c24d92c9c045156a96b5cfa197ea4a892",
+  "parts": [
+    {
+      "file": "LeanPapers/DirectSums/Certificates/SixFaceCoverTwo.lrat.part01",
+      "bytes": 41943040,
+      "sha256": "c543a920ceb85f3731957e11b8b204c6aeb6f155e05b99df4bd2f5a87569428d"
+    },
+    {
+      "file": "LeanPapers/DirectSums/Certificates/SixFaceCoverTwo.lrat.part02",
+      "bytes": 41943040,
+      "sha256": "a444fe407a2a657235fbb6fe5f680025f84d2315c4872811da2231403ecfee03"
+    },
+    {
+      "file": "LeanPapers/DirectSums/Certificates/SixFaceCoverTwo.lrat.part03",
+      "bytes": 41943040,
+      "sha256": "6f7d6af30ee8983554413a50fb788357cd1bdd8a53d22c57885c4dc0df32e221"
+    },
+    {
+      "file": "LeanPapers/DirectSums/Certificates/SixFaceCoverTwo.lrat.part04",
+      "bytes": 27786093,
+      "sha256": "d7ee0a9f7f8c26b5680802558c2fffbfab4078d300311de0b66402e3378e0377"
+    }
+  ]
+}

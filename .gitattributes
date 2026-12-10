@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+lean-toolchain text eol=lf
+PublicInterface/*.lean text eol=lf
+/LeanPapers.lean -text
+/LeanPapers/**/*.lean -text
+/verification/*.lean -text
+/vendor/flypitch4/**/*.lean -text
+*.pdf binary
+*.lrat binary
+*.lrat.part* binary

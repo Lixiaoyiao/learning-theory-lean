@@ -1,0 +1,9 @@
+Independent A.4 theorem audit from the full release verification.
+Lean 4.29.1. All 624 A.4 source modules were built. The audit checked 17,621 frozen theorem declarations across the main and A.4 modules, with zero sorryAx dependencies.
+The A.4 theorem declarations use only the three standard Lean axioms listed below.
+
+Theorem declarations checked: 5821
+sorryAx dependencies: 0
+Axiom dependency: Classical.choice
+Axiom dependency: Quot.sound
+Axiom dependency: propext

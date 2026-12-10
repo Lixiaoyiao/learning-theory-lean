@@ -7,7 +7,7 @@ authors:
     given-names: Molei
 version: 1.0.0
 license: MIT
-repository-code: "https://github.com/Lixiaoyiao/ml-theory-open-problems-lean4"
+repository-code: "https://github.com/Lixiaoyiao/learning-theory-lean"
 keywords:
   - Lean 4
   - formalization

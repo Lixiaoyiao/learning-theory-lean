@@ -1,5 +1,7 @@
 # Machine learning theory open problems in Lean 4
 
+**English** · [简体中文](README.zh-CN.md) · [GitHub repository](https://github.com/Lixiaoyiao/learning-theory-lean)
+
 This repository collects AI-assisted mathematical research and Lean 4 formalization experiments. Each manuscript describes its use of generative AI in its disclosure statement. The two flagship preprints have machine-checked core results. The five additional preprints are PDF-only and have not undergone Lean 4 formalization or external peer review.
 
 The seven PDFs are author-attributed preprint builds of the supplied revisions. They use the conference template for typesetting.
@@ -56,6 +58,11 @@ The summaries report claims made in these five manuscripts. Corrections and inde
 ## Quick verification
 
 Install [elan](https://lean-lang.org/lean4/doc/quickstart.html), Git and Python 3.10 or newer. Run the verifier from the checkout root. It uses the pinned Lean toolchain and project dependencies, builds the main project and A.4 verification, checks the frozen interface hashes, and prints the axioms used by the public statements.
+
+```text
+git clone https://github.com/Lixiaoyiao/learning-theory-lean.git
+cd learning-theory-lean
+```
 
 ```bash
 bash scripts/verify.sh

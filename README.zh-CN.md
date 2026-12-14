@@ -4,7 +4,7 @@
 
 [![Lean 4.29.1](https://img.shields.io/badge/Lean-4.29.1-3b82f6?style=flat-square)](lean-toolchain)
 [![Theorems Audited](https://img.shields.io/badge/Theorems_Audited-17%2C621_%C2%B7_0_sorry-10b981?style=flat-square)](docs/AUDIT_MAIN.txt)
-[![Preprints](https://img.shields.io/badge/Preprints-7_Papers-6366f1?style=flat-square)](papers/)
+[![Preprints](https://img.shields.io/badge/Preprints-9_Papers-6366f1?style=flat-square)](papers/)
 [![License](https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-64748b?style=flat-square)](LICENSES/README.md)
 
 [English](README.md) · **简体中文** · [公开门面](PublicInterface/) · [覆盖范围与边界](docs/COVERAGE.md) · [勘误与对齐](docs/ERRATA.md)
@@ -13,11 +13,11 @@
 
 ---
 
-**七篇 AI 辅助完成的机器学习理论预印本，其中两篇 COLT 官方开放问题已通过 Lean 4 机器验真（`17,621` 条定理，`0 sorryAx`）。**
+**九篇 AI 辅助完成的机器学习理论预印本，其中两篇 COLT 官方开放问题已通过 Lean 4 机器验真（`17,621` 条定理，`0 sorryAx`）。**
 
-两篇主打论文直接面向 **COLT 2008**（悬置 18 年的半空间学习问题）与 **COLT 2024**（学习理论直和七问），核心证明已在 Lean 4.29.1 中端到端验真。其余五篇以 PDF 预印本发布，分别回应 **NeurIPS 2026**、**COLT 2026** 以及确定性扩散采样、重尾优化与深层平均场 Transformer 中的五道前沿难题。
+两篇主打论文直接面向 **COLT 2008**（悬置 18 年的半空间学习问题）与 **COLT 2024**（学习理论直和七问），核心证明已在 Lean 4.29.1 中端到端验真。其余七篇以 PDF 预印本发布，分别回应 **COLT 2003**（Blum 均匀分布 Junta 难题）、**COLT 2022**（决策树恰当学习开放问题）、**COLT 2026**、**NeurIPS 2026** 以及确定性扩散采样、重尾优化与深层平均场 Transformer 中的前沿难题。
 
-### 七篇结果一览
+### 九篇结果一览
 
 | # | 论文与源流 | 一句话看清结果 | 状态 |
 | :---: | --- | --- | :---: |
@@ -28,11 +28,13 @@
 | **5** | **[重尾噪声下的 AdamW 速率分离](papers/05_adamw_heavy_tail_separation.pdf)**<br><sub>大模型优化 · Yu 等人 (2026) 开放问题</sub> | **重尾噪声下，AdamW 结构性慢于 SignSGD / Lion——以纯独立 IID 噪声将 Kim–Fan 速率缺口翻倍。** 单一共享稳定项 `ε_t` 无法兼顾多尺度噪声，常规动量下将速率下界下确界由 `(p − 1)/(2p)` 压至 `2(p − 1)²/[p(3p − 2)]`，即使看完梯度再调参仍成立。 | PDF 预印本 |
 | **6** | **[ReLU 表示容量与 SGD 可达性](papers/06_relu_sgd_reachability.pdf)**<br><sub>COLT 2026 特邀开放问题 Q1（Feldman–Kamath–Srebro）</sub> | **网络装得下与 SGD 跑得到之间，横着 `2^{n/4}` 倍指数鸿沟。** 宽网络下正面证实低维线性表示猜想；同时证明同一小型 ReLU 网络能静态装下整族函数，而精确实数 SGD 无论取何步长均需指数算力。 | PDF 预印本 |
 | **7** | **[深层平均场 Transformer 的训练陷阱](papers/07_mean_field_transformers_traps.pdf)**<br><sub>平均场动力学 · Herty & Liu (2026)</sub> | **共享权重的深层 Transformer，连扩散退火也洗不掉局部极小。** 构造正初始 NTK 光滑初值落入 Softmax 陷阱、旋转鞍点封死光滑逐头凸化，以及在任意固定扩散水平 `β ≥ 0` 下犹存的严格 `W₂` 局部极小值。 | PDF 预印本 |
+| **8** | **[学习 Junta 中的独立性代价](papers/08_price_of_independence_juntas.pdf)**<br><sub>COLT 2003（Blum）· FOCS 2003（Bshouty 等人）· Vardi (2026)</sub> | **标准亚指数 LWE 下，`log n`-Junta 在均匀分布上依然难学——将独立样本与随机游走彻底分离。** 用 2 的幂次精确仿射传输把 9 个带噪 LWE 方程压成 1 个无噪均匀样本，并在稀疏奇偶性假设下刻画精确样本–时间与 `Θ((log n)²)` 成员查询阈值。 | PDF 预印本 |
+| **9** | **[均匀分布下返回显式决策树的代价](papers/09_cost_of_returning_decision_tree.pdf)**<br><sub>COLT 2022 开放问题（Blanc–Lange–Qiao–Tan）</sub> | **即便允许均匀分布成员查询，交出一棵显式决策树在条件下依然困难。** 多项式时间恰当学习器将把 `k × k` 方格团压至 `2^{O(k)}` 并将任意宽度 SAT 压至次指数时间；同时刻画锐维数边界 `n = O(D)`、给出 `2^{O(D^{3/2})}` 新算法并封死自适应贪心路线。 | PDF 预印本 |
 
 > [!NOTE]
 > **AI 披露、机器审计与陈述审阅**
 >
-> 仓库中的七篇论文与 Lean 4 证明均产出于 AI 辅助科研与形式化流程（各 PDF 均附明确披露声明，排版为正式署名预印本）。
+> 仓库中的九篇论文与两项 Lean 4 证明均产出于 AI 辅助科研与形式化流程（各 PDF 均附明确披露声明，排版为正式署名预印本）。
 > - **审计数据：** **Lean 4.29.1 + mathlib v4.29.1** · **4,533 项 Lake 任务** · **17,621 条已审计声明，`0 sorryAx`** · **51 条公开陈述**已逐一打印公理依赖（[AUDIT_MAIN.txt](docs/AUDIT_MAIN.txt) · [AUDIT_A4.txt](docs/AUDIT_A4.txt)）。独立的 A.4 证明仅用 Lean 三条标准公理；有限 DS 证书使用的 `native_decide` 与位向量核验均已登记。
 > - **形式化抓出的真实细节：** 迁移进 Lean 的过程暴露出若干微妙的测度论与谱边界问题（例如标签单点可测并不自动保证“标签相等”事件可测），全部整理于 [docs/ERRATA.md](docs/ERRATA.md)。
 > - **欢迎审阅陈述本身：** Lean 保证证明相对已编码假设严密成立。欢迎通过 Issues 与 PR 对照论文和原题核查假设与陈述——从两份简短的 [`PublicInterface/`](PublicInterface/) 和 [docs/COVERAGE.md](docs/COVERAGE.md) 入手最快。
@@ -102,10 +104,10 @@
 
 ---
 
-## 2. 其余五篇 AI 辅助预印本（仅 PDF）
+## 2. 其余七篇 AI 辅助预印本（仅 PDF）
 
 > [!IMPORTANT]
-> **当前状态：** 论文 3–7 目前仅提供 **PDF 预印本**，尚未经过 Lean 4 形式化或外部同行评议。以下摘要转述各自稿件的结论，欢迎独立检验与指正。
+> **当前状态：** 论文 3–9 目前仅提供 **PDF 预印本**，尚未经过 Lean 4 形式化或外部同行评议。以下摘要转述各自稿件的结论，欢迎独立检验与指正。
 
 ---
 
@@ -170,6 +172,28 @@
 
 ---
 
+### 论文 8 — The Price of Independence in Learning Juntas
+[PDF（27 页）](papers/08_price_of_independence_juntas.pdf) · *均匀分布困难性 · Blum (COLT 2003) · Bshouty 等人 (FOCS 2003) · Vardi (2026)*
+
+**把均匀随机游走换成独立均匀样本，学习 `log n`-Junta 与决策树就在标准亚指数 LWE 假设下从多项式时间堕入计算不可行。**
+
+- **历史背景：** Bshouty 等人（FOCS 2003）证明多项式规模决策树与 DNF 可由均匀随机游走高效学会；同年 **Blum（COLT 2003）** 提出著名开放问题：从独立均匀样本出发能否高效学习 `log n`- 或 `log log n`-Junta。Vardi（2026）在分布无关设定下给出了 LWE 困难性，但推进到独立无偏的均匀布尔立方体悬置了 23 年。
+- **核心结果：** 在标准亚指数 LWE 假设（`H_β`, `β > 1/2`）下，不存在多项式时间学习器（即便允许非恰当学习）能从独立均匀样本学会 `⌊log n⌋`-Junta、`n` 叶决策树或 `n` 项 DNF；在 `H₁` 下连 `n^{o(log n / (log log n)²)}` 时间亦被排除，且成对相关性 `ρ = 2^{-⌊r^α⌋}` 呈现几乎贴合的 `2^{O(r^{1+α})}` 上界与 `2^{Ω(r^{1+α}/(log r)²)}` 下界（定理 2.1–2.2）。在另一条低噪稀疏奇偶性假设（`S`）下，`⌊log log n⌋`-Junta 与任意缓慢增长的决策树/DNF 均不可多项式时间学习；多项式样本外需且仅需 `Θ((log n)²)` 次成员查询（定理 4.1、推论 4.2）；不相交奇偶多数类在 `nˢ` 样本预算下的紧时间指数恰为 `max{√r, r/s}`（定理 3.1）。第 5 节进一步在二元 LPN 与平均情形交错伴随式译码猜想（`I`）下将一般 Junta 与 `n^{o(r)}` 时间关联。
+- **关键手法：** 基于 `det = 1` 二次推入映射与随机剪切的 2 的幂次精确仿射传输（将 9 个带噪 LWE 方程压为 1 个无噪均匀样本，附录 C）、保多数二元基与 Neumann 级数平衡（第 3.1 节），以及解释算术构造为何止步于次线性指数的傅里叶见证壁垒（附录 E）。
+
+---
+
+### 论文 9 — The Cost of Returning a Decision Tree under the Uniform Distribution
+[PDF（78 页）](papers/09_cost_of_returning_decision_tree.pdf) · *COLT 2022 开放问题（Blanc, Lange, Qiao, & Tan）*
+
+**在均匀分布成员查询下预测一棵决策树只需多项式时间，但要求交出一棵显式决策树——即便允许输出规模任意多项式放大——也会把 `k × k` 方格团压到 `2^{O(k)}` 并把任意宽度 SAT 压到次指数时间。**
+
+- **历史背景：** Kushilevitz & Mansour（1993）给出了均匀分布下带成员查询的决策树多项式时间*非恰当*学习算法；Blanc 等人（FOCS 2021）将恰当学习推进到近多项式时间 `n^{O(log log n)}` 并在 **COLT 2022** 正式提出开放问题：是否存在 `poly(n, s, 1/ε)` 时间的恰当学习器。此前困难性结果（Koch 等人, 2023, 2024）仅适用于分布无关模型。
+- **核心结果：** 若存在多项式时间恰当学习器（允许输出树规模任意多项式增长），将直接导出 `k × k` 方格团的单侧随机 `2^{O(k)}` 搜索、二元 CSP 的 `2^{O(v log(2q)/log(2+v))}` 搜索以及带 `2^{o(N)}` 条任意宽度子句 SAT 的 `2^{o(N)}` 搜索，完全绕开固定宽度 ETH（定理 1.1）。在随机方格团假设（RGCH）下，平凡维数区间 `n = O(D)`（`D = log₂ s`）在误差 `1/s` 处对任意无界放大 `n ≤ D g(D)` 均严格尖锐（匹配 `2^{Θ(D log(2+n/D))}`，定理 1.2），且即使允许分支程序与共享状态，多项式时间学习器也无法同时保证误差 `1/s` 与 `O(D(log D)^C)` 期望输入探针数（推论 2.2）。算法侧通过相对少数质量剪枝在误差 `1/s` 下给出 `poly(n) 2^{O(D^{3/2})}` 恰当学习器（改进自 `2^{O(D²)}`），并在变量复现度 `r(T) = O(D/log D)` 时实现多项式时间（定理 1.3）。附录 K–S 以紧界 `Θ_β(D² u)`（一般）/ `Θ_β((Du)^{3/2})`（单调）及影响力加短证书联合下界封死了自适应贪心路线（定理 4.1、S.1）。*（固定常数误差 `ε₀` 在定理 D.1 中导出近似 CSP 后果；固定误差下能否直接推出方格团仍开放。）*
+- **关键手法：** 无需对 DNF 项做联合界的单路径见证提取（引理 2.1）、纠删码批量恢复 + 互信息种子计数 + 淘汰赛败者标记计费（附录 B–E），以及多轮相对误差树拼接（附录 F–I）。
+
+---
+
 ## 快速本地复现（Lean 4）
 
 安装 [elan](https://lean-lang.org/lean4/doc/quickstart.html)、Git 和 Python 3.10+ 后，在仓库根目录运行验证脚本：
@@ -187,7 +211,7 @@ pwsh -NoProfile -File ./scripts/verify.ps1 # Windows
 
 | 路径 | 内容说明 |
 | --- | --- |
-| [`papers/`](papers/) | 全部 7 篇预印本 PDF（论文 1–7） |
+| [`papers/`](papers/) | 全部 9 篇预印本 PDF（论文 1–9） |
 | [`PublicInterface/`](PublicInterface/) | 2 份简明 Lean 4 公开门面（51 条导出陈述） |
 | [`LeanPapers/`](LeanPapers/) | 封版主形式化 Lean 4 源码与有限证书 |
 | [`verification/`](verification/) | 独立 A.4 ZFC 独立性证明（锁定 Flypitch） |

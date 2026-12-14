@@ -4,7 +4,7 @@
 
 [![Lean 4.29.1](https://img.shields.io/badge/Lean-4.29.1-3b82f6?style=flat-square)](lean-toolchain)
 [![Theorems Audited](https://img.shields.io/badge/Theorems_Audited-17%2C621_%C2%B7_0_sorry-10b981?style=flat-square)](docs/AUDIT_MAIN.txt)
-[![Preprints](https://img.shields.io/badge/Preprints-7_Papers-6366f1?style=flat-square)](papers/)
+[![Preprints](https://img.shields.io/badge/Preprints-9_Papers-6366f1?style=flat-square)](papers/)
 [![License](https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-64748b?style=flat-square)](LICENSES/README.md)
 
 **English** · [简体中文](README.zh-CN.md) · [Public Interfaces](PublicInterface/) · [Coverage & Scope](docs/COVERAGE.md) · [Errata](docs/ERRATA.md)
@@ -13,9 +13,9 @@
 
 ---
 
-**Seven AI-assisted preprints on open problems in machine learning theory—anchored by two official COLT open-problem solutions verified end to end in Lean 4 (`17,621` audited theorems, `0 sorryAx`).**
+**Nine AI-assisted preprints on open problems in machine learning theory—anchored by two official COLT open-problem solutions verified end to end in Lean 4 (`17,621` audited theorems, `0 sorryAx`).**
 
-The two flagship papers tackle official **COLT open-problem notes**—the **18-year-old** halfspace learning question from **COLT 2008** and the **seven-part** direct-sums agenda from **COLT 2024**—with their core proofs machine-checked in Lean 4.29.1. Five additional PDF preprints address open problems arising from **NeurIPS 2026**, **COLT 2026**, deterministic diffusion sampling, heavy-tailed LLM optimization, and deep mean-field Transformers.
+The two flagship papers tackle official **COLT open-problem notes**—the **18-year-old** halfspace learning question from **COLT 2008** and the **seven-part** direct-sums agenda from **COLT 2024**—with their core proofs machine-checked in Lean 4.29.1. Seven additional PDF preprints address open problems arising from **COLT 2003** (Blum's uniform-distribution junta problem), **COLT 2022** (proper decision-tree learning), **COLT 2026**, **NeurIPS 2026**, deterministic diffusion sampling, heavy-tailed LLM optimization, and deep mean-field Transformers.
 
 ### At a Glance
 
@@ -28,11 +28,13 @@ The two flagship papers tackle official **COLT open-problem notes**—the **18-y
 | **5** | **[Heavy-Tail Rate Separation for AdamW](papers/05_adamw_heavy_tail_separation.pdf)**<br><sub>LLM optimization · Yu et al. (2026) Open Problem</sub> | **Under heavy tails, AdamW structurally trails SignSGD and Lion—doubling the Kim–Fan exponent gap with pure IID noise.** One shared stabilizer `ε_t` fails across mismatched scales, lowering the ordered-momentum floor from `(p − 1)/(2p)` to `2(p − 1)²/[p(3p − 2)]` even under hindsight scalar tuning. | PDF Preprint |
 | **6** | **[ReLU Capacity vs. SGD Reachability](papers/06_relu_sgd_reachability.pdf)**<br><sub>COLT 2026 Invited Open Problem Q1 (Feldman–Kamath–Srebro)</sub> | **A `2^{n/4} / poly(n)` exponential cliff separates what a ReLU net can store from what SGD can reach.** Proves the conjectured linear dimension bound in wide fixed-depth nets, while showing exact-real SGD needs exponential budget at *any* constant step size `η > 0`. | PDF Preprint |
 | **7** | **[Traps in Deep Mean-Field Transformers](papers/07_mean_field_transformers_traps.pdf)**<br><sub>Mean-field dynamics · Herty & Liu (2026)</sub> | **Weight-shared deep Transformers admit local traps that even fixed diffusion cannot erase.** Exhibits positive-NTK active-softmax traps, a resonant rotation ruling out smooth headwise convexification, and a strict `W₂` local minimum persisting at every `β ≥ 0`. | PDF Preprint |
+| **8** | **[The Price of Independence in Learning Juntas](papers/08_price_of_independence_juntas.pdf)**<br><sub>COLT 2003 (Blum) · FOCS 2003 (Bshouty et al.) · Vardi (2026)</sub> | **Uniform-distribution LWE hardness for `log n`-juntas—separating independent examples from random walks.** Compresses nine noisy LWE equations into one clean uniform example via power-of-two affine transport, plus tight sample–time and `Θ((log n)²)` MQ tradeoffs under sparse parity. | PDF Preprint |
+| **9** | **[The Cost of Returning a Decision Tree](papers/09_cost_of_returning_decision_tree.pdf)**<br><sub>COLT 2022 Open Problem (Blanc–Lange–Qiao–Tan)</sub> | **Returning an explicit tree is conditionally hard even with uniform membership queries.** A poly-time proper learner would solve `k × k` Grid Clique in `2^{O(k)}` and arbitrary-width SAT in subexponential time; also gives a sharp `n = O(D)` boundary, a `2^{O(D^{3/2})}` learner, and tight greedy/certificate barriers. | PDF Preprint |
 
 > [!NOTE]
 > **AI Disclosure, Machine Audit & Statement Review**
 >
-> All seven manuscripts and Lean 4 formalizations were produced via AI-assisted research workflows (disclosed inside each PDF; typeset as author-attributed preprints).
+> All nine manuscripts and the two Lean 4 formalizations were produced via AI-assisted research workflows (disclosed inside each PDF; typeset as author-attributed preprints).
 > - **Verified build:** **Lean 4.29.1 + mathlib v4.29.1** · **4,533 Lake jobs** · **17,621 audited declarations, `0 sorryAx`** · **51 public statements** with printed axiom dependencies ([AUDIT_MAIN.txt](docs/AUDIT_MAIN.txt) · [AUDIT_A4.txt](docs/AUDIT_A4.txt)). The standalone A.4 independence proof uses only the three standard Lean axioms; finite DS certificates use `native_decide` and bitvector checks, all logged openly.
 > - **Real edge cases caught by Lean:** Formalization exposed genuine measure-theoretic and spectral subtleties (such as a countable–cocountable counterexample where singleton-measurable labels do not make label equality measurable), documented in [docs/ERRATA.md](docs/ERRATA.md).
 > - **Audit the statements:** Lean verifies deductions from the encoded hypotheses. Independent checks comparing our signatures against the manuscripts and original COLT notes are welcome via Issues and PRs—start with [`PublicInterface/`](PublicInterface/) and [docs/COVERAGE.md](docs/COVERAGE.md).
@@ -102,10 +104,10 @@ Agnostic learning of halfspaces—matching the best linear classifier under arbi
 
 ---
 
-## 2. Five Additional AI-Assisted Preprints (PDF Only)
+## 2. Seven Additional AI-Assisted Preprints (PDF Only)
 
 > [!IMPORTANT]
-> **Verification status:** Papers 3–7 are **PDF-only preprints** and have not yet undergone Lean 4 formalization or external peer review. Summaries below reflect each manuscript's claims; independent checks and corrections are welcome.
+> **Verification status:** Papers 3–9 are **PDF-only preprints** and have not yet undergone Lean 4 formalization or external peer review. Summaries below reflect each manuscript's claims; independent checks and corrections are welcome.
 
 ---
 
@@ -170,6 +172,28 @@ Agnostic learning of halfspaces—matching the best linear classifier under arbi
 
 ---
 
+### Paper 8 — The Price of Independence in Learning Juntas
+[PDF (27 pp.)](papers/08_price_of_independence_juntas.pdf) · *Uniform-distribution hardness · Blum (COLT 2003) · Bshouty et al. (FOCS 2003) · Vardi (2026)*
+
+**Replacing a uniform random walk with independent uniform examples turns `log n`-junta and decision-tree learning from polynomial time to computationally intractable under standard subexponential LWE.**
+
+- **Lineage:** Bshouty et al. (FOCS 2003) showed polynomial-size decision trees and DNF formulas are efficiently learnable from a uniform random walk, while **Blum (COLT 2003)** asked whether `log n`- or `log log n`-juntas can be learned efficiently from independent uniform examples. Vardi (2026) proved distribution-free LWE hardness; moving to independent unbiased uniform bits remained open for 23 years.
+- **Results:** Under standard subexponential LWE (`H_β`, `β > 1/2`), no polynomial-time (even improper) learner succeeds on `⌊log n⌋`-juntas, `n`-leaf trees, or `n`-term DNFs from independent uniform examples; under `H₁`, even `n^{o(log n / (log log n)²)}` time is impossible, and pairwise correlation `ρ = 2^{-⌊r^α⌋}` exhibits nearly matching `2^{O(r^{1+α})}` upper and `2^{Ω(r^{1+α}/(log r)²)}` lower bounds (Thms. 2.1–2.2). Under a separate low-noise sparse parity assumption (`S`), `⌊log log n⌋`-juntas and arbitrarily slowly growing trees/DNFs are hard, `Θ((log n)²)` membership queries are necessary and sufficient alongside polynomial samples (Thm. 4.1, Cor. 4.2), and majorities of disjoint parities obey the tight sample–time exponent `max{√r, r/s}` at budget `nˢ` (Thm. 3.1). Section 5 links `n^{o(r)}` junta learning to interleaved syndrome decoding under binary LPN and an average-case decoding conjecture (`I`).
+- **Core machinery:** Power-of-two exact affine transport converting nine noisy LWE equations into one noiseless uniform cube example via a `det = 1` quadratic push-in map and random shears (App. C), majority-preserving binary bases with Neumann-series balancing (Sec. 3.1), and a Fourier-witness barrier explaining why arithmetic constructions stop short of linear exponents (App. E).
+
+---
+
+### Paper 9 — The Cost of Returning a Decision Tree under the Uniform Distribution
+[PDF (78 pp.)](papers/09_cost_of_returning_decision_tree.pdf) · *COLT 2022 Open Problem (Blanc, Lange, Qiao, & Tan)*
+
+**Predicting a decision tree from uniform membership queries takes polynomial time, yet returning an explicit tree—even with arbitrary polynomial size blowup—solves `k × k` Grid Clique in `2^{O(k)}` and arbitrary-width SAT in subexponential time.**
+
+- **Lineage:** Kushilevitz & Mansour (1993) gave a polynomial-time *improper* uniform-distribution learner for `s`-leaf decision trees with membership queries, and Blanc et al. (FOCS 2021) gave an almost-polynomial `n^{O(log log n)}` proper learner. At **COLT 2022**, Blanc, Lange, Qiao, and Tan asked whether proper learning is possible in `poly(n, s, 1/ε)` time; prior hardness results (Koch et al., 2023, 2024) held only in the distribution-free model.
+- **Results:** A polynomial-time proper learner—allowing arbitrary polynomial output-tree growth—implies one-sided randomized `2^{O(k)}` search for `k × k` Grid Clique, `2^{O(v log(2q)/log(2+v))}` search for binary CSPs, and `2^{o(N)}` search for arbitrary-width SAT with `2^{o(N)}` clauses, bypassing fixed-width ETH (Thm. 1.1). Under the randomized grid-clique hypothesis (RGCH), the trivial dimension regime `n = O(D)` (`D = log₂ s`) is sharp against every unbounded enlargement `n ≤ D g(D)` at error `1/s` (matching `2^{Θ(D log(2+n/D))}`, Thm. 1.2), and no polynomial-time learner can guarantee error `1/s` with `O(D(log D)^C)` expected input probes—even for branching programs (Cor. 2.2). Algorithmically, relative minority-mass pruning yields a `poly(n) 2^{O(D^{3/2})}` proper learner at error `1/s` (improving on `2^{O(D²)}`) and polynomial time under bounded variable recurrence `r(T) = O(D/log D)` (Thm. 1.3). Appendices K–S refute adaptive greediness with tight `Θ_β(D² u)` (general) and `Θ_β((Du)^{3/2})` (monotone) greedy bounds and joint influence-plus-certificate barriers (Thms. 4.1, S.1). *(Fixed constant error `ε₀` yields a separate approximate-CSP implication in Thm. D.1; whether Grid Clique follows at fixed error remains open.)*
+- **Core machinery:** Single-path witness extraction without a union bound over DNF terms (Lem. 2.1), erasure-code batch recovery + mutual-information seed bounding + tournament-loser marker charging (Apps. B–E), and multi-round relative-error tree assembly (Apps. F–I).
+
+---
+
 ## Quick Verification (Lean 4)
 
 Install [elan](https://lean-lang.org/lean4/doc/quickstart.html), Git, and Python 3.10+, then run from the repository root:
@@ -187,7 +211,7 @@ Pass `--offline` after the first cached run. The script reassembles the four-chu
 
 | Location | Contents |
 | --- | --- |
-| [`papers/`](papers/) | All 7 preprint PDFs (Papers 1–7) |
+| [`papers/`](papers/) | All 9 preprint PDFs (Papers 1–9) |
 | [`PublicInterface/`](PublicInterface/) | 2 short Lean 4 entry points (51 exported statements) |
 | [`LeanPapers/`](LeanPapers/) | Frozen main Lean 4 sources and finite certificates |
 | [`verification/`](verification/) | Standalone A.4 ZFC-independence proof (pinned Flypitch) |

@@ -1,0 +1,11 @@
+Compiler auxiliary in DT.Bellman: DT.Network.table._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.path._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.bind._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.eval._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.trace._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.leaves._unsafe_rec
+Repeated equation name with equal type in DT.SeedSample: DT.Scheme.diff.eq_1
+Compiler auxiliary in DT.Sensitivity: DT.Tree.pin._unsafe_rec
+Compiler auxiliary in DT.Search: DT.Encoding.paths._unsafe_rec
+Project constants: 1370. Compiler-generated unsafe/partial entries skipped by LeanChecker: 8.
+Kernel replay passed using only external imports as the starting environment.

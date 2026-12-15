@@ -1,0 +1,24 @@
+SHA-256  ed261aedf851fa78f3808e135555d3130de6c2214ef192a819e278442846968d  DecisionTrees.lean
+Compiled independently using Lean 4.29.1 with only mathlib and its dependencies on LEAN_PATH.
+lean -j2 -DwarningAsError=true -o DecisionTrees.olean DecisionTrees.lean
+'DT.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.lemma15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Network.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Network.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Network.lemma8_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Scheme.lemma12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.lemma14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Scheme.lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.lemma34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.theorem7_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.promise_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.FiniteReduction.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.FiniteReduction.recover_at_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Instance.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Star.small_threshold_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0
+leanchecker -v DecisionTrees
+replaying DecisionTrees
+LeanChecker exit code 0

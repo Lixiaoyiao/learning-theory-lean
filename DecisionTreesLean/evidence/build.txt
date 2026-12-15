@@ -1,0 +1,65 @@
+Lean (version 4.29.1, x86_64-w64-windows-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+-j2 -DautoImplicit=false -DmaxHeartbeats=900000 -DwarningAsError=true
+47 modules. Empty output directory. External dependencies only.
+[01/47] DT.Base OK (14.3s)
+[02/47] DT.Graph OK (18.6s)
+[03/47] DT.Entropy OK (25.0s)
+[04/47] DT.Plans OK (18.0s)
+[05/47] DT.Labels OK (20.2s)
+[06/47] DT.Layers OK (17.8s)
+[07/47] DT.Reveal OK (23.9s)
+[08/47] DT.Batch OK (18.0s)
+[09/47] DT.Bellman OK (18.1s)
+[10/47] DT.Sampling OK (22.0s)
+[11/47] DT.Erasure OK (16.6s)
+[12/47] DT.Average OK (18.3s)
+[13/47] DT.Scalars OK (18.8s)
+[14/47] DT.Star OK (17.8s)
+[15/47] DT.Tree OK (19.0s)
+[16/47] DT.Sensitivity OK (17.4s)
+[17/47] DT.Path OK (19.8s)
+[18/47] DT.Cost OK (20.7s)
+[19/47] DT.Influence OK (25.5s)
+[20/47] DT.Explore OK (19.1s)
+[21/47] DT.Model OK (18.8s)
+[22/47] DT.Protocol OK (17.9s)
+[23/47] DT.Layout OK (18.2s)
+[24/47] DT.Lists OK (17.6s)
+[25/47] DT.Comparison OK (17.0s)
+[26/47] DT.Decode OK (17.7s)
+[27/47] DT.Dimension OK (18.7s)
+[28/47] DT.Packing OK (15.9s)
+[29/47] DT.Geometry OK (18.5s)
+[30/47] DT.Recovery OK (18.1s)
+[31/47] DT.Counting OK (18.7s)
+[32/47] DT.SeedSample OK (17.0s)
+[33/47] DT.SeedDistance OK (18.8s)
+[34/47] DT.Prune OK (18.5s)
+[35/47] DT.Supports OK (17.8s)
+[36/47] DT.Records OK (22.2s)
+[37/47] DT.Seed OK (24.9s)
+[38/47] DT.Tournament OK (21.8s)
+[39/47] DT.GraphTest OK (23.0s)
+[40/47] DT.Exact OK (17.1s)
+[41/47] DT.Width OK (17.7s)
+[42/47] DT.Reduction OK (23.1s)
+[43/47] DT.Concrete OK (18.2s)
+[44/47] DT.Finite OK (21.8s)
+[45/47] DT.Search OK (22.6s)
+[46/47] DT.Instance OK (23.8s)
+[47/47] DT OK (16.1s)
+Axiom audit passed for 47 modules and 1371 declarations, including private and generated declarations. Union = [propext,
+ Quot.sound,
+ Classical.choice]
+Compiler auxiliary in DT.Bellman: DT.Network.table._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.path._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.bind._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.eval._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.trace._unsafe_rec
+Compiler auxiliary in DT.Tree: DT.Tree.leaves._unsafe_rec
+Repeated equation name with equal type in DT.SeedSample: DT.Scheme.diff.eq_1
+Compiler auxiliary in DT.Sensitivity: DT.Tree.pin._unsafe_rec
+Compiler auxiliary in DT.Search: DT.Encoding.paths._unsafe_rec
+Project constants: 1370. Compiler-generated unsafe/partial entries skipped by LeanChecker: 8.
+Kernel replay passed using only external imports as the starting environment.
+PASS. 47 modules, axiom audit, kernel replay. 556.4s.

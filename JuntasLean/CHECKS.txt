@@ -1,0 +1,10 @@
+-o Juntas/Delta.lean 0 
+-o Juntas.lean 0 
+PROJECT/Audit.lean PROJECT/Audit.lean 0 Checked 417 modules, 7230 declarations (5021 kernel theorems including generated lemmas).
+Axiom dependencies: [propext, Quot.sound, Classical.choice]
+
+--run PROJECT/Replay.lean 0 Replaying 7167 declarations from 417 modules, including 4995 theorems.
+Identical duplicate declarations counted once: 26.
+Skipped unsafe or partial compiler declarations: 37.
+Kernel replay passed.
+

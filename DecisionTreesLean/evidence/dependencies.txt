@@ -1,0 +1,8 @@
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.lemma4
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.lemma15
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.Scheme.lemma12 -> DT.Scheme.make_decoder -> DT.Network.lemma8
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.Scheme.lemma12
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.Layout.lemma14
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.Scheme.lemma10
+DT.theorem7 -> DT.Layout.theorem7_finite -> DT.Layout.theorem7 -> DT.lemma34
+All 7 requested lemmas occur in the transitive proof dependencies of DT.theorem7.

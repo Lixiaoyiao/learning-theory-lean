@@ -8,6 +8,8 @@ PublicInterface/*.lean text eol=lf
 /LeanPapers/**/*.lean -text
 /verification/*.lean -text
 /vendor/flypitch4/**/*.lean -text
+/JuntasLean/** -text
+/DecisionTreesLean/** -text
 *.pdf binary
 *.lrat binary
 *.lrat.part* binary

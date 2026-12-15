@@ -1,0 +1,95 @@
+DT.lemma4 {I E M : Type} [DecidableEq I] [Fintype I] [DecidableEq M] (d : DT.Encoding I E M) (t : DT.Tree I Bool)
+  {W : ℕ} (hw : ∀ (e : E), (d.term e).dom.card ≤ W) (τ : ℕ)
+  (minimal : ∀ (s : Finset M), DT.Covers d.hit s → τ ≤ s.card) :
+  Fintype.card (DT.Cube I) * 2 ^ τ ≤
+    (DT.ones d.target + (1 + 2 ^ W) * DT.errors d.target t) * 2 ^ τ + t.leaves * Fintype.card (DT.Cube I)
+DT.lemma15 {I E M : Type} [DecidableEq I] [Fintype I] [DecidableEq M] (d : DT.Encoding I E M) (t : DT.Tree I Bool)
+  {W : ℕ} (hw : ∀ (e : E), (d.term e).dom.card ≤ W) (mass : 8 * DT.ones d.target ≤ Fintype.card (DT.Cube I))
+  (err : 2 ^ (W + 3) * DT.errors d.target t ≤ Fintype.card (DT.Cube I)) :
+  ∃ x, t.eval x = false ∧ DT.Covers d.hit (d.markers t x) ∧ (t.path x).card ≤ Nat.clog 2 t.leaves + 3
+DT.Network.contraction {V E : Type} [DecidableEq V] [Fintype V] [DecidableEq E] [Fintype E] (g : DT.Network V E)
+  (sp : g.Sparse) {t : ℕ} (ht : 60 ≤ t) : 79 * g.phi sp (60 * t) ≤ 60 * g.phi sp t
+DT.Network.lemma8 {V E : Type} [DecidableEq V] [Fintype V] [DecidableEq E] [Fintype E] (g : DT.Network V E)
+  (hs : g.Sparse) :
+  ∃ cost read,
+    (∀ (e : E), g.Plan (g.left e) (cost e) (read e)) ∧
+      ∀ (q : Finset E), (∑ e ∈ q, cost e) ^ 21 ≤ 60120 ^ 21 * Fintype.card E ^ 20 * q.card
+DT.Network.lemma8_dp {V E : Type} [DecidableEq V] [Fintype V] [DecidableEq E] [Fintype E] (g : DT.Network V E)
+  (sp : g.Sparse) :
+  ∃ read,
+    (∀ (e : E), g.Plan (g.left e) (g.table (Fintype.card V) (g.left e)) (read e)) ∧
+      ∀ (q : Finset E), (∑ e ∈ q, g.table (Fintype.card V) (g.left e)) ^ 21 ≤ 60120 ^ 21 * Fintype.card E ^ 20 * q.card
+DT.Scheme.lemma12 {p : DT.Sizes} (d : DT.Scheme p) {b : DT.Bounds} (res : d.Resources b) (seeds : d.SeedProperty b)
+  (m : Finset p.Marker) (small : m.card ≤ 5 * p.P * b.j) (cover : DT.Covers d.hit m) :
+  ∃ a s dec, d.GoodSeed b a s (d.menu m) ∧ ∃ μ ∈ d.answers s (d.menu m), d.Solves (dec.candidate μ)
+DT.Layout.lemma14 {p : DT.Sizes} {d : DT.Scheme p} (u : DT.Layout d) (r : u.Records) (hp : 0 < p.positions)
+  (hl : 2 * d.L < p.alphabet) {v : DT.View p} (hv : d.Legal Finset.univ v) {W : ℕ}
+  (hw : ∀ (e : d.Pattern), (u.term r e).dom.card ≤ W) (budget : u.leafBudget W ≤ 2 ^ (4 * p.P)) :
+  ∃ t, t.leaves ≤ 2 ^ (4 * p.P) ∧ ∀ (x : DT.Cube u.Bit), t.eval x = (u.encoding r).target x
+DT.Scheme.lemma10 {p : DT.Sizes} {d : DT.Scheme p} {b : DT.Bounds} {g : DT.Scale} (gg : d.Geometry b g)
+  (mix : d.Mixing b g) : d.SeedProperty b
+DT.lemma34 {I : Type} [DecidableEq I] [Fintype I] {f : DT.Cube I → Bool} {s : ℕ} (t : DT.Tree I Bool)
+  (size : t.leaves ≤ s) (realizes : ∀ (x : DT.Cube I), t.eval x = f x) (fixed : Finset I) (bits : DT.Cube I) :
+  have g := DT.restrict f fixed bits;
+  ∑ i, DT.influence g i ≤ 2 * DT.minority g * DT.logTwo (↑s / DT.minority g)
+DT.Layout.theorem7 {p : DT.Sizes} {d : DT.Scheme p} (u : DT.Layout d) (r : u.Records) {b : DT.Bounds} {g : DT.Scale}
+  (book : DT.Codebook d) (res : d.Resources b) (geometry : d.Geometry b g) (mix : d.Mixing b g) (bounds : u.Budget b) :
+  u.FiniteReduction r b
+DT.theorem7 {p : DT.Sizes} {d : DT.Scheme p} {b : DT.Bounds} {g : DT.Scale} (book : DT.Codebook d)
+  (input : DT.Inputs d b) (geo : d.Geometry b g) (mix : d.GraphTest b g) (u : DT.Layout d) (pars : u.Parameters b) :
+  3 * p.P * p.alphabet ^ 4 ≤ 4 * Fintype.card u.Bit ∧
+    8 * Fintype.card d.Pattern ≤ 2 ^ ((u.w + 33) * u.T * p.positions) ∧ ∃ r, u.FiniteReduction r b
+DT.theorem7_search {p : DT.Sizes} {d : DT.Scheme p} {b : DT.Bounds} {g : DT.Scale} (book : DT.Codebook d)
+  (input : DT.Inputs d b) (geo : d.Geometry b g) (mix : d.GraphTest b g) (u : DT.Layout d) (pars : u.Parameters b) :
+  ∃ r,
+    ∃ (q : DT.Search d b),
+      u.FiniteReduction r b ∧
+        ∀ (t : DT.Tree u.Bit Bool),
+          ((u.encoding r).paths t).card ≤ t.leaves ∧
+            (q.shortlist r t).card ≤ b.K ∧
+              (∀ (y : DT.Cube p.Var), q.extract r t = some y → d.Solves y) ∧
+                (t.leaves ≤ 2 ^ (4 * p.P * b.j) →
+                  2 ^ (u.width + 3) * DT.errors (u.encoding r).target t ≤ Fintype.card (DT.Cube u.Bit) →
+                    ∃ y, q.extract r t = some y ∧ d.Solves y)
+DT.promise_gap {p : DT.Sizes} {d : DT.Scheme p} {b : DT.Bounds} (u : DT.Layout d) {r : u.Records}
+  (red : u.FiniteReduction r b) (hj : 1 ≤ b.j) :
+  (∃ y, d.Solves y) ↔
+    ∃ t,
+      t.leaves ≤ 2 ^ (4 * p.P * b.j) ∧
+        2 ^ (u.width + 3) * DT.errors (u.encoding r).target t ≤ Fintype.card (DT.Cube u.Bit)
+DT.Layout.FiniteReduction.gap {p : DT.Sizes} {d : DT.Scheme p} {u : DT.Layout d} {r : u.Records} {b : DT.Bounds}
+  (red : u.FiniteReduction r b) (unsat : ¬∃ y, d.Solves y) (t : DT.Tree u.Bit Bool)
+  (size : t.leaves ≤ 2 ^ (4 * p.P * b.j)) :
+  Fintype.card (DT.Cube u.Bit) < 2 ^ (u.width + 3) * DT.errors (u.encoding r).target t
+DT.Layout.FiniteReduction.recover_at_inverse {p : DT.Sizes} {d : DT.Scheme p} {u : DT.Layout d} {r : u.Records}
+  {b : DT.Bounds} (red : u.FiniteReduction r b) (t : DT.Tree u.Bit Bool) (size : t.leaves ≤ 2 ^ (4 * p.P * b.j))
+  (err : 2 ^ (4 * p.P) * DT.errors (u.encoding r).target t ≤ Fintype.card (DT.Cube u.Bit)) : u.Recovered r b t
+DT.Instance.both (z : Bool) :
+  ∃ r,
+    (DT.Instance.layout z).FiniteReduction r DT.Instance.b ∧
+      (z = true ↔
+        ∃ t,
+          t.leaves ≤ 2 ^ (4 * DT.Instance.p.P * DT.Instance.b.j) ∧
+            2 ^ ((DT.Instance.layout z).width + 3) * DT.errors ((DT.Instance.layout z).encoding r).target t ≤
+              Fintype.card (DT.Cube (DT.Instance.layout z).Bit))
+DT.Star.small_threshold_fails : 61 * DT.Star.graph.phi DT.Star.sparse 1 < 80 * DT.Star.graph.phi DT.Star.sparse 60
+'DT.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.lemma15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Network.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Network.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Network.lemma8_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Scheme.lemma12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.lemma14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Scheme.lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.lemma34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.theorem7_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.promise_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.FiniteReduction.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Layout.FiniteReduction.recover_at_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Instance.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DT.Star.small_threshold_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 47 modules and 1371 declarations, including private and generated declarations. Union = [propext,
+ Quot.sound,
+ Classical.choice]
